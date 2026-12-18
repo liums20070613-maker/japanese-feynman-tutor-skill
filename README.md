@@ -8,6 +8,16 @@
 
 ---
 
+## 🖼️ 网页效果预览（基于《大家的日本语》材料制作）
+
+下面这张预览页使用**《大家的日本语（初级Ⅰ）》第 1 课语法材料框架**（配合原创例句演示，不含任何商业教材原文）生成，完整呈现蓝绿自然 Y2K 半调圆点底纹、非对称 `3+2` 首屏入口卡、花括弧四态对照、全汉字 `<ruby>` 注音及 7 枚固定侧边几何贴纸：
+
+![日语费曼教学网页预览（基于《大家的日本语》第 1 课材料框架）](./preview/preview-jp.png)
+
+- **可交互完整网页源码**：[preview/minna-no-nihongo-preview.html](./preview/minna-no-nihongo-preview.html)（下载后用浏览器直接打开，或在 GitHub 开启 Pages 后即可在线点击各步骤导航与悬停提示）
+
+---
+
 ## ✨ 为什么做这个 Skill？
 
 学日语时如果只靠普通聊天提示词，经常遇到三个痛点：
@@ -56,6 +66,8 @@ japanese-feynman-tutor/
         ├── sticker-spark.svg
         └── sticker-star.svg
 ```
+
+> 仓库根目录另附带展示目录 `preview/`（含 `minna-no-nihongo-preview.html` 与 `preview-jp.png`），用于在 GitHub 首页直观预览基于《大家的日本语》框架生成的网页效果；轻量 Release 安装包 `japanese-feynman-tutor-v1.0.0.zip` 不打包该展示目录。
 
 ---
 

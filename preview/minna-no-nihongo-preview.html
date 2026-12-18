@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日语费曼五步网页预览 · 《大家的日本语》第1课材料框架</title>
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --dot-sky: #d6eeff;
+      --cornflower: #4a82f2;
+      --sky-title: #1c89d9;
+      --aqua: #22bfa0;
+      --mint-soft: #dcfaf1;
+      --mint-wash: #eefcf7;
+      --leaf: #6bd15c;
+      --lemon-soft: #fff3b0;
+      --ice-blue: #f0f8ff;
+      --ink: #18324e;
+      --slate: #506f84;
+      --border-sky: #9cd3f8;
+      --border-aqua: #95e5d3;
+      --sticker-shadow: 6px 7px 0 rgba(28, 137, 217, 0.22);
+      --glow-edge: 0 0 0 3px rgba(34, 191, 160, 0.28), 6px 8px 0 rgba(74, 130, 242, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: var(--bg-white);
+      background-image:
+        radial-gradient(circle, var(--dot-sky) 19px, transparent 19.6px),
+        radial-gradient(circle, var(--dot-sky) 19px, transparent 19.6px);
+      background-size: 150px 150px;
+      background-position: 0 0, 75px 75px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+
+    .en { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0.03em; }
+    .jp { font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", "Noto Serif JP", serif; font-weight: 700; color: #0e385c; }
+
+    ruby { white-space: nowrap; }
+    ruby rt {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 0.58em;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    /* 7 枚 lg+ 固定侧边贴纸（全部采用原创内联 Y2K 几何 SVG，零外部图片依赖） */
+    .side-stickers { display: none; }
+    @media (min-width: 1024px) {
+      .side-stickers { display: block; position: fixed; inset: 0; pointer-events: none; z-index: 40; }
+      .sticker-slot { position: fixed; pointer-events: none; user-select: none; }
+      .sticker-slot svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 8px rgba(24, 50, 78, 0.14)); }
+      .slot-1 { top: 1%; left: 10px; width: 144px; transform: rotate(-6deg); }
+      .slot-2 { top: 30%; left: 12px; width: 80px; transform: rotate(4deg); }
+      .slot-3 { top: 59%; left: 10px; width: 96px; transform: rotate(-8deg) scaleX(-1); }
+      .slot-4 { top: 86%; left: 12px; width: 80px; transform: rotate(7deg); }
+      .slot-5 { top: 25%; right: 8px; width: 112px; transform: rotate(3deg); }
+      .slot-6 { top: 48%; right: 12px; width: 96px; transform: rotate(-7deg); }
+      .slot-7 { top: 84%; right: 14px; width: 56px; transform: rotate(9deg); }
+      .pixel-art svg { image-rendering: pixelated; }
+    }
+    @media (min-width: 1280px) {
+      .slot-1 { width: 176px; }
+      .slot-2 { width: 96px; }
+      .slot-3 { width: 112px; }
+      .slot-4 { width: 96px; }
+      .slot-5 { width: 144px; }
+      .slot-6 { width: 112px; }
+      .slot-7 { width: 64px; }
+    }
+
+    @keyframes sway { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+    @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes swing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+    @keyframes twirl { 0%, 100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(6deg) scale(1.06); } }
+    @keyframes peek { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-8px); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(-3deg); } }
+    @keyframes hop { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-10px) scale(1.05); } }
+
+    .anim-sway { animation: sway 4.2s ease-in-out infinite; }
+    .anim-float { animation: floaty 3.6s ease-in-out infinite; }
+    .anim-swing { animation: swing 3.9s ease-in-out infinite; }
+    .anim-twirl { animation: twirl 4.4s steps(6, end) infinite; }
+    .anim-peek { animation: peek 4s ease-in-out infinite; }
+    .anim-bob { animation: bob 3.4s ease-in-out infinite; }
+    .anim-hop { animation: hop 2.8s ease-in-out infinite; }
+
+    @keyframes steppedIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      animation: steppedIn 0.42s steps(6, end) both;
+      transition: opacity 0.42s steps(6, end), transform 0.42s steps(6, end);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .anim-sway, .anim-float, .anim-swing, .anim-twirl, .anim-peek, .anim-bob, .anim-hop {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* 顶部 sticky 导航 */
+    .top-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      max-width: 960px;
+      margin: 12px auto 0;
+      padding: 0 18px;
+    }
+
+    .nav-shell {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(240, 248, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 3px solid var(--cornflower);
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(28, 137, 217, 0.14);
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--sky-title);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--aqua);
+      box-shadow: 0 0 0 4px var(--mint-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #ffffff;
+      border: 2px solid var(--border-sky);
+      border-radius: 999px;
+      padding: 4px 11px;
+      transition: transform 0.15s steps(3, end), background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--aqua);
+      border-color: var(--ink);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+    @media (min-width: 1024px) { .page-wrap { max-width: 800px; } }
+    @media (min-width: 1280px) { .page-wrap { max-width: 880px; } }
+
+    .snap-section {
+      scroll-snap-align: start;
+      scroll-margin-top: 78px;
+      margin-bottom: 28px;
+    }
+
+    /* 首屏主视觉 */
+    .hero-stage {
+      position: relative;
+      background: linear-gradient(145deg, #f0f8ff 0%, #ffffff 55%, #eefcf7 100%);
+      border: 3px solid var(--ink);
+      border-radius: 26px;
+      padding: 28px 26px 24px;
+      box-shadow: var(--sticker-shadow);
+      margin-bottom: 28px;
+    }
+
+    .tape {
+      position: absolute;
+      top: -12px;
+      left: 34px;
+      width: 108px;
+      height: 24px;
+      background: rgba(255, 243, 176, 0.92);
+      border: 2px solid #d4b02a;
+      border-radius: 6px;
+      transform: rotate(-3deg);
+      pointer-events: none;
+    }
+
+    .tape.right {
+      left: auto;
+      right: 36px;
+      background: rgba(220, 250, 241, 0.92);
+      border-color: var(--aqua);
+      transform: rotate(3.5deg);
+    }
+
+    .sky-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 800;
+      border: 2px solid var(--cornflower);
+      background: var(--ice-blue);
+      color: var(--sky-title);
+    }
+
+    .tag-pill.mint {
+      border-color: var(--aqua);
+      background: var(--mint-soft);
+      color: #0e6b58;
+    }
+
+    .tag-pill.lemon {
+      border-color: #d4b02a;
+      background: var(--lemon-soft);
+      color: #544200;
+    }
+
+    .hero-asym {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 720px) {
+      .hero-asym { grid-template-columns: 1fr; }
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.56rem;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .hero-note {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--slate);
+    }
+
+    .hero-emblem {
+      background: #ffffff;
+      border: 3px solid var(--border-aqua);
+      border-radius: 22px;
+      padding: 14px 16px;
+      box-shadow: 4px 5px 0 rgba(34, 191, 160, 0.22);
+      text-align: center;
+    }
+
+    .emblem-caption {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sky-title);
+    }
+
+    /* 首屏 3+2 非对称入口卡 */
+    .launcher-top {
+      display: grid;
+      grid-template-columns: 1.12fr 0.96fr 1.12fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .launcher-bottom {
+      display: grid;
+      grid-template-columns: 1.24fr 0.96fr;
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .launcher-top, .launcher-bottom { grid-template-columns: 1fr; }
+    }
+
+    .launch-card {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: #ffffff;
+      border: 3px solid var(--border-sky);
+      border-radius: 20px;
+      padding: 12px 14px;
+      box-shadow: 4px 5px 0 rgba(28, 137, 217, 0.16);
+      transition: transform 0.15s steps(3, end), border-color 0.15s;
+    }
+
+    .launch-card.mint {
+      background: var(--mint-wash);
+      border-color: var(--aqua);
+      box-shadow: 4px 5px 0 rgba(34, 191, 160, 0.2);
+    }
+
+    .launch-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+    }
+
+    .launch-step {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--sky-title);
+    }
+
+    .launch-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin: 2px 0;
+    }
+
+    .launch-desc {
+      font-size: 0.82rem;
+      color: var(--slate);
+    }
+
+    /* 贴纸卡片 */
+    .card {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid var(--border-sky);
+      border-radius: 26px;
+      padding: 24px 24px 22px;
+      box-shadow: var(--sticker-shadow);
+    }
+
+    .card.mint-card {
+      background: linear-gradient(180deg, #ffffff 0%, var(--mint-wash) 100%);
+      border-color: var(--border-aqua);
+    }
+
+    .card.glow-key {
+      border-color: var(--aqua);
+      box-shadow: var(--glow-edge);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--border-sky);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--sky-title);
+    }
+
+    .num-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 10px;
+      background: var(--cornflower);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    /* 悬停提示 */
+    .tip-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--lemon-soft);
+      border: 2px solid #d4b02a;
+      color: #544200;
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: help;
+    }
+
+    .tip-popover {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 280px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 400;
+      line-height: 1.55;
+      box-shadow: 0 12px 24px rgba(24, 50, 78, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.16s, transform 0.16s;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .tip-trigger:hover .tip-popover,
+    .tip-trigger:focus .tip-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* 花括弧变形图与非对称网格 */
+    .asym-split {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 16px;
+      align-items: start;
+      margin-top: 12px;
+    }
+    @media (max-width: 720px) {
+      .asym-split { grid-template-columns: 1fr; }
+    }
+
+    .brace-box {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 20px;
+      background: var(--ice-blue);
+      border: 2px solid var(--border-sky);
+    }
+
+    .brace-root {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--sky-title);
+      white-space: nowrap;
+      font-size: 0.96rem;
+    }
+
+    .brace-rows {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .brace-item {
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #ffffff;
+      border-left: 5px solid var(--cornflower);
+      font-size: 0.92rem;
+    }
+    .brace-item.mint { border-left-color: var(--aqua); background: var(--mint-wash); }
+    .brace-item.lemon { border-left-color: #d4b02a; background: #fffdf0; }
+
+    .particle-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .particle-pill {
+      padding: 11px 14px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 2px solid var(--border-aqua);
+    }
+
+    .trap-list, .sop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .trap-list li, .sop-list li {
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--ice-blue);
+      border: 2px solid var(--border-sky);
+    }
+
+    .sop-list li.highlight {
+      background: var(--mint-wash);
+      border-color: var(--aqua);
+    }
+
+    .spoken-box {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--lemon-soft);
+      border: 2px solid #d4b02a;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-radius: 24px;
+      background: rgba(240, 248, 255, 0.95);
+      border: 3px solid var(--border-sky);
+      color: var(--slate);
+      font-size: 0.88rem;
+      box-shadow: var(--sticker-shadow);
+    }
+  </style>
+</head>
+<body>
+  <!-- 7 枚 lg+ 固定侧边贴纸（全部采用原创内联零版权 Y2K SVG） -->
+  <div class="side-stickers" aria-hidden="true">
+    <div class="sticker-slot slot-1">
+      <svg class="anim-sway" viewBox="0 0 140 120" fill="none">
+        <path d="M26 78 C12 78 6 65 14 54 C14 38 30 28 45 34 C54 18 82 18 92 34 C109 31 124 44 121 61 C130 71 121 86 106 86 L34 86 C27 86 24 81 26 78 Z" fill="#dcfaf1" stroke="#4a82f2" stroke-width="5"/>
+        <circle cx="54" cy="57" r="5" fill="#18324e"/>
+        <circle cx="84" cy="57" r="5" fill="#18324e"/>
+        <path d="M62 67 Q69 74 76 67" stroke="#22bfa0" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="sticker-slot slot-2">
+      <svg class="anim-float" viewBox="0 0 96 96" fill="none">
+        <path d="M48 8 L58 34 L86 36 L64 53 L71 82 L48 66 L25 82 L32 53 L10 36 L38 34 Z" fill="#fff3b0" stroke="#4a82f2" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="48" cy="48" r="8" fill="#22bfa0"/>
+      </svg>
+    </div>
+    <div class="sticker-slot slot-3">
+      <svg class="anim-swing" viewBox="0 0 100 100" fill="none">
+        <circle cx="38" cy="38" r="17" fill="#dcfaf1" stroke="#22bfa0" stroke-width="4.5"/>
+        <circle cx="62" cy="38" r="17" fill="#dcfaf1" stroke="#22bfa0" stroke-width="4.5"/>
+        <circle cx="38" cy="62" r="17" fill="#dcfaf1" stroke="#22bfa0" stroke-width="4.5"/>
+        <circle cx="62" cy="62" r="17" fill="#dcfaf1" stroke="#22bfa0" stroke-width="4.5"/>
+        <circle cx="50" cy="50" r="8" fill="#fff3b0" stroke="#18324e" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="sticker-slot slot-4 pixel-art">
+      <svg class="anim-twirl" viewBox="0 0 80 80" fill="none">
+        <rect x="28" y="12" width="24" height="12" fill="#4a82f2"/>
+        <rect x="16" y="24" width="48" height="12" fill="#9cd3f8"/>
+        <rect x="16" y="36" width="48" height="12" fill="#22bfa0"/>
+        <rect x="28" y="48" width="24" height="12" fill="#fff3b0"/>
+        <rect x="34" y="60" width="12" height="8" fill="#4a82f2"/>
+      </svg>
+    </div>
+    <div class="sticker-slot slot-5">
+      <svg class="anim-peek" viewBox="0 0 110 110" fill="none">
+        <rect x="16" y="20" width="78" height="66" rx="22" fill="#f0f8ff" stroke="#1c89d9" stroke-width="5"/>
+        <path d="M55 32 L61 48 L77 54 L61 60 L55 76 L49 60 L33 54 L49 48 Z" fill="#22bfa0"/>
+        <circle cx="33" cy="36" r="4" fill="#fff3b0" stroke="#18324e" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="sticker-slot slot-6">
+      <svg class="anim-bob" viewBox="0 0 96 96" fill="none">
+        <polygon points="48,10 86,48 48,86 10,48" fill="#eefcf7" stroke="#22bfa0" stroke-width="5"/>
+        <polygon points="48,26 70,48 48,70 26,48" fill="#fff3b0" stroke="#4a82f2" stroke-width="3.5"/>
+      </svg>
+    </div>
+    <div class="sticker-slot slot-7">
+      <svg class="anim-hop" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="28" fill="#6bd15c" stroke="#18324e" stroke-width="4.5"/>
+        <circle cx="40" cy="40" r="14" fill="#fff3b0"/>
+      </svg>
+    </div>
+  </div>
+
+  <nav class="top-nav" aria-label="日语教学专题导航">
+    <div class="nav-shell">
+      <a class="nav-brand" href="#hero"><span class="brand-dot"></span><span>JP FEYNMAN · 《大家的日本语》第 1 课效果预览</span></a>
+      <div class="nav-links">
+        <a class="active" href="#hero">首屏入口</a>
+        <a href="#step1">1 简单解释</a>
+        <a href="#step2">2 困惑检查</a>
+        <a href="#step3">3 改进循环</a>
+        <a href="#step4">4 理解难点</a>
+        <a href="#step5">5 教学片段</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-wrap">
+    <header id="hero" class="hero-stage reveal">
+      <div class="tape"></div>
+      <div class="tape right"></div>
+      <div class="sky-ribbon">
+        <span class="tag-pill">教材示例：大家的日本语 初级Ⅰ · 第 1 课框架</span>
+        <span class="tag-pill mint">蓝绿自然 Y2K 半调贴纸风</span>
+        <span class="tag-pill lemon">全汉字 <ruby>仮名<rt>かな</rt></ruby>注音 · 原创例句</span>
+      </div>
+
+      <div class="hero-asym">
+        <div>
+          <h1>名词“是 / 不是”与自我介绍：<br /><span class="jp"><ruby>私<rt>わたし</rt></ruby>は～です</span></h1>
+          <p class="hero-note">使用<strong>《大家的日本语（初级Ⅰ）》第 1 课</strong>语法脉络生成的网页预览（采用原创例句演示，不含商业教材原文）。从零分清 <span class="jp">は / も / の</span> 与 <span class="jp">です</span> 四种结尾变化，并配齐可点击跳转的五步闯关入口。</p>
+        </div>
+        <div class="hero-emblem">
+          <svg width="118" height="78" viewBox="0 0 118 78" fill="none" aria-hidden="true">
+            <rect x="6" y="8" width="106" height="62" rx="16" fill="#f0f8ff" stroke="#4a82f2" stroke-width="3.5"/>
+            <circle cx="30" cy="39" r="14" fill="#dcfaf1" stroke="#22bfa0" stroke-width="3"/>
+            <path d="M24 39 L29 44 L37 34" stroke="#18324e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="52" y="25" width="46" height="9" rx="4.5" fill="#4a82f2"/>
+            <rect x="52" y="42" width="34" height="9" rx="4.5" fill="#22bfa0"/>
+          </svg>
+          <div class="emblem-caption en">MINNA NO NIHONGO · L1 PREVIEW</div>
+        </div>
+      </div>
+
+      <div class="launcher-top">
+        <a class="launch-card" href="#step1">
+          <div class="launch-step en">STEP 01</div>
+          <div class="launch-title">简单解释</div>
+          <div class="launch-desc">花括弧看懂肯定、否定、疑问与 <span class="jp">も / の</span></div>
+        </a>
+        <a class="launch-card mint" href="#step2">
+          <div class="launch-step en">STEP 02</div>
+          <div class="launch-title">困惑检查</div>
+          <div class="launch-desc">3 个新手坑 + 3 道盲区短题自测</div>
+        </a>
+        <a class="launch-card" href="#step3">
+          <div class="launch-step en">STEP 03</div>
+          <div class="launch-title">改进循环</div>
+          <div class="launch-desc">3 步顺手拼句动作拆解</div>
+        </a>
+      </div>
+      <div class="launcher-bottom">
+        <a class="launch-card mint" href="#step4">
+          <div class="launch-step en">STEP 04</div>
+          <div class="launch-title">理解难点体检</div>
+          <div class="launch-desc">排查读音 <span class="jp">は(wa)</span> 与疑问词不加“是吗”错位</div>
+        </a>
+        <a class="launch-card" href="#step5">
+          <div class="launch-step en">STEP 05</div>
+          <div class="launch-title">30 秒口播 &amp; 5 步 SOP</div>
+          <div class="launch-desc">直接套用公式拿稳基础题 + Obsidian 收官</div>
+        </a>
+      </div>
+    </header>
+
+    <!-- 步骤 1：简单解释 -->
+    <section id="step1" class="snap-section card glow-key reveal">
+      <div class="card-header">
+        <h2 class="card-title"><span class="num-chip">01</span><span>简单解释：名词句骨架 + 三个小零件</span></h2>
+        <div class="tip-trigger" tabindex="0">
+          <span>悬停提示：<span class="jp">は</span> 念啥？</span>
+          <div class="tip-popover">
+            当主题小旗子用时，<span class="jp">は</span> 写的是 ha，嘴巴必须念成 <strong>wa</strong>！只有单独念假名表时才念 ha。另外，礼貌否定用 <span class="jp">じゃありません</span>（偏口语）或 <span class="jp">ではありません</span>（偏书面）都算对。
+          </div>
+        </div>
+      </div>
+
+      <p>《大家的日本语》第 1 课只干一件事：把“我是谁、我不是谁、你是谁吗”说清楚。主语先放最前面，动词或“是/不是”永远站句尾。</p>
+
+      <div class="asym-split">
+        <div class="brace-box">
+          <div class="brace-root">名词 ＋</div>
+          <svg width="22" viewBox="0 0 24 180" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M20 4 C10 4 12 36 12 78 C12 88 6 90 2 90 C6 90 12 92 12 102 C12 144 10 176 20 176" fill="none" stroke="#22bfa0" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <div class="brace-rows">
+            <div class="brace-item">
+              <strong>肯定（是）→ <span class="jp">です</span></strong><br />
+              <span class="jp"><ruby>私<rt>わたし</rt></ruby>は<ruby>学生<rt>がくせい</rt></ruby><strong>です</strong>。</span>（我是学生。）
+            </div>
+            <div class="brace-item mint">
+              <strong>否定（不是）→ <span class="jp">じゃ（では）ありません</span></strong><br />
+              <span class="jp"><ruby>私<rt>わたし</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby><strong>じゃありません</strong>。</span>（我不是老师。）
+            </div>
+            <div class="brace-item lemon">
+              <strong>疑问（……吗？）→ <span class="jp">～ですか</span></strong><br />
+              <span class="jp"><ruby>木村<rt>きむら</rt></ruby>さんは<ruby>会社員<rt>かいしゃいん</rt></ruby><strong>ですか</strong>。</span>（木村先生是公司职员吗？）
+            </div>
+          </div>
+        </div>
+
+        <div class="particle-panel">
+          <div class="particle-pill">
+            <strong>小旗子 <span class="jp">は</span>：</strong>标出“接下来说谁”，读作 wa。
+          </div>
+          <div class="particle-pill">
+            <strong>顺带说 <span class="jp">も</span>：</strong>表示“也”，直接顶替 <span class="jp">は</span>（<span class="jp"><ruby>林<rt>はやし</rt></ruby>さんも<ruby>学生<rt>がくせい</rt></ruby>です</span>）。
+          </div>
+          <div class="particle-pill">
+            <strong>胶水 <span class="jp">の</span>：</strong>把两个名词粘成所属关系（<span class="jp"><ruby>東京大学<rt>とうきょうだいがく</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby></span>）。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 步骤 2：困惑检查 -->
+    <section id="step2" class="snap-section card reveal">
+      <div class="card-header">
+        <h2 class="card-title"><span class="num-chip">02</span><span>困惑检查：3 个高频坑与盲区短题</span></h2>
+        <div class="tip-trigger" tabindex="0">
+          <span>自测标准</span>
+          <div class="tip-popover">
+            三题全对即可进入改进循环；只要错在 <span class="jp">も</span> 和 <span class="jp">は</span> 连用或漏掉 <span class="jp">の</span>，步骤 3 会专门拆动作修正。
+          </div>
+        </div>
+      </div>
+      <ul class="trap-list">
+        <li><strong>易混 1：</strong>把 <span class="jp">も</span> 叠在 <span class="jp">は</span> 后面写成 <span class="jp">はも</span>（错！<span class="jp">も</span> 会直接把 <span class="jp">は</span> 顶掉）。</li>
+        <li><strong>易混 2：</strong>两个名词中间漏掉 <span class="jp">の</span>，直接硬拼成“东京大学学生”。</li>
+        <li><strong>短题检查：</strong>① 把「我不是医生（<span class="jp"><ruby>医者<rt>いしゃ</rt></ruby></span>）」翻成日语；② 用 <span class="jp">も</span> 改写「小李也是留学生（<span class="jp"><ruby>留学生<rt>りゅうがくせい</rt></ruby></span>）」；③ 改错：<span class="jp">あなたはどなたですか。→ あの<ruby>人<rt>ひと</rt></ruby>は<ruby>山下<rt>やました</rt></ruby>さんです。</span></li>
+      </ul>
+    </section>
+
+    <!-- 步骤 3：改进循环 -->
+    <section id="step3" class="snap-section card mint-card reveal">
+      <div class="card-header">
+        <h2 class="card-title"><span class="num-chip">03</span><span>改进循环：把规则变成 3 步拼句动作</span></h2>
+      </div>
+      <p>写句子时按顺序做三下，不靠语感硬猜：<strong>第一步</strong>先把主语放到句首插上 <span class="jp">は</span>（表示“也”就直接换成 <span class="jp">も</span>）；<strong>第二步</strong>检查身份词前面有没有所属单位，有就用 <span class="jp">の</span> 粘好（如 <span class="jp"><ruby>さくら大学<rt>さくらだいがく</rt></ruby>の<ruby>学生<rt>がくせい</rt></ruby></span>）；<strong>第三步</strong>按句尾语气选 <span class="jp">です</span>、<span class="jp">じゃありません</span> 或 <span class="jp">ですか</span>。</p>
+    </section>
+
+    <!-- 步骤 4：理解难点 -->
+    <section id="step4" class="snap-section card reveal">
+      <div class="card-header">
+        <h2 class="card-title"><span class="num-chip">04</span><span>理解难点体检：最容易丢分的两处</span></h2>
+      </div>
+      <p>初学者在这一课最常卡住两点：第一，听力和朗读时看到 <span class="jp"><ruby>私<rt>わたし</rt></ruby>は</span> 下意识读成 ha 而不是 wa；第二，受中文影响，在「几岁（<span class="jp"><ruby>おいくつ<rt>おいくつ</rt></ruby> / <ruby>何歳<rt>なんさい</rt></ruby></span>）」「哪位（<span class="jp">どなた</span>）」后面忘记加 <span class="jp">ですか</span>。</p>
+    </section>
+
+    <!-- 步骤 5：教学片段与 SOP -->
+    <section id="step5" class="snap-section card mint-card glow-key reveal">
+      <div class="card-header">
+        <h2 class="card-title"><span class="num-chip">05</span><span>教学片段：30 秒讲明白 + 5 步考场 SOP</span></h2>
+      </div>
+      <div class="spoken-box">
+        <strong>30 秒口播版：</strong>《大家的日本语》第 1 课句型就是“主角插个 <span class="jp">は</span>（读 wa），如果说‘也’就把 <span class="jp">は</span> 换成 <span class="jp">も</span>；名词之间用 <span class="jp">の</span> 粘起来；最后用 <span class="jp">です / じゃありません / ですか</span> 定下‘是 / 不是 / 是吗’。”
+      </div>
+      <ol class="sop-list">
+        <li><strong>1. 看到谁做主角：</strong>先定主语名词（如 <span class="jp"><ruby>私<rt>わたし</rt></ruby></span>）。</li>
+        <li><strong>2. 想到主语助词：</strong>普通主语接 <span class="jp">は</span>，“也”直接替换为 <span class="jp">も</span>。</li>
+        <li class="highlight"><strong>3. 粘好所属名词：</strong>只要出现“某校/某国/某公司的谁”，中间必须补 <span class="jp">の</span>。</li>
+        <li><strong>4. 定句尾四态：</strong>肯定 <span class="jp">です</span>、否定 <span class="jp">じゃ（では）ありません</span>、疑问句尾加 <span class="jp">か</span>。</li>
+        <li><strong>5. 交卷前查 2 秒：</strong>核对有没有误写成 <span class="jp">はも</span>、日语句号是不是用 <span class="jp">。</span> 而不是问号结尾。</li>
+      </ol>
+    </section>
+
+    <footer>
+      效果预览页 · 使用《大家的日本语（初级Ⅰ）》第 1 课材料框架与原创例句制作 ｜ Skill 输出遵循蓝绿自然 Y2K 半调风
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('#hero, .snap-section'));
+      if (!links.length || !sections.length) return;
+      function syncNav() {
+        var current = '#hero';
+        if (window.scrollY > 90) {
+          var offset = window.scrollY + 140;
+          sections.forEach(function (sec) {
+            if (sec.offsetTop <= offset) current = '#' + sec.id;
+          });
+        }
+        links.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === current);
+        });
+      }
+      window.addEventListener('scroll', syncNav, { passive: true });
+      syncNav();
+    })();
+  </script>
+</body>
+</html>
