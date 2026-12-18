@@ -65,15 +65,33 @@ japanese-feynman-tutor/
 1. 前往本仓库 **Releases** 页面下载 `japanese-feynman-tutor-v1.0.0.zip`（ZIP 根目录直接包含 `SKILL.md`，未多套一层文件夹）。
 2. 在客户端技能面板中选择**导入技能 / 上传 ZIP**即可生效。
 
-### 方式二：目录安装（Claude Code / Antigravity 等）
+### 方式二：OpenAI Codex 解压安装（Win + macOS）
+Codex 遵循开放 Agent Skills 标准，优先读取全局 `~/.agents/skills/` 与项目级 `.agents/skills/`（同时兼容旧版 `~/.codex/skills/`）。由于本仓库的 Release ZIP 根目录直接是 `SKILL.md`（未套外层文件夹），解压时**务必指定目标子目录**：
+
+- **macOS / Linux**：
+  ```bash
+  mkdir -p ~/.agents/skills/japanese-feynman-tutor
+  unzip japanese-feynman-tutor-v1.0.0.zip -d ~/.agents/skills/japanese-feynman-tutor
+  # 如需兼容旧版 Codex 路径，也可同步解压到 ~/.codex/skills/japanese-feynman-tutor
+  ```
+- **Windows（PowerShell）**：
+  ```powershell
+  Expand-Archive -Path .\japanese-feynman-tutor-v1.0.0.zip -DestinationPath "$env:USERPROFILE\.agents\skills\japanese-feynman-tutor" -Force
+  # 旧版兼容路径："$env:USERPROFILE\.codex\skills\japanese-feynman-tutor"
+  ```
+- 解压后确认 `japanese-feynman-tutor/SKILL.md` 存在，重启 Codex 或新开会话即可自动识别。
+
+### 方式三：目录安装（Claude Code / Antigravity / Codex 项目级）
 将本仓库内的 `SKILL.md`、`references/`、`scripts/`、`assets/` 放入以下任意目录（推荐项目级目录以便 Win/Mac 云盘或 Git 同步）：
 
 | 工具平台 | macOS 路径 | Windows (PowerShell) 路径 |
 | :--- | :--- | :--- |
+| **Codex（全局标准路径）** | `~/.agents/skills/japanese-feynman-tutor/` | `$env:USERPROFILE\.agents\skills\japanese-feynman-tutor\` |
+| **Codex（旧版兼容路径）** | `~/.codex/skills/japanese-feynman-tutor/` | `$env:USERPROFILE\.codex\skills\japanese-feynman-tutor\` |
+| **Codex / Antigravity（项目级）** | `<你的学习仓库>/.agents/skills/japanese-feynman-tutor/` | `<你的学习仓库>\.agents\skills\japanese-feynman-tutor\` |
 | **Claude Code（全局）** | `~/.claude/skills/japanese-feynman-tutor/` | `$env:USERPROFILE\.claude\skills\japanese-feynman-tutor\` |
 | **Claude Code（项目级）** | `<你的学习仓库>/.claude/skills/japanese-feynman-tutor/` | `<你的学习仓库>\.claude\skills\japanese-feynman-tutor\` |
 | **Antigravity（全局）** | `~/.gemini/config/skills/japanese-feynman-tutor/` | `$env:USERPROFILE\.gemini\config\skills\japanese-feynman-tutor\` |
-| **Antigravity（项目级）** | `<你的学习仓库>/.agents/skills/japanese-feynman-tutor/` | `<你的学习仓库>\.agents\skills\japanese-feynman-tutor\` |
 
 ---
 
