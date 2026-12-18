@@ -1,0 +1,22 @@
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Do not accidentally commit personal textbooks, audio, or copyrighted media
+*.pdf
+*.mp3
+*.wav
+*.apkg
+*.zip
+日语学习/
