@@ -1,0 +1,43 @@
+{
+  "assets_relative_dir": "./assets/",
+  "note": "本清单仅提供中性的占位文件名与内置原创 SVG 回退素材；如自备无版权透明 PNG 贴纸，放入工作区 日语学习/教学/html/assets/ 并按需替换即可。",
+  "slot_rules": {
+    "slot-1": "top: 1%; left: 10px; rotate(-6deg); anim-sway",
+    "slot-2": "top: 30%; left: 12px; rotate(4deg); anim-float (避开左上角 slot-1 主贴纸)",
+    "slot-3": "top: 59%; left: 10px; rotate(-8deg) scaleX(-1); anim-swing",
+    "slot-4": "top: 86%; left: 12px; rotate(7deg); anim-twirl pixel-art",
+    "slot-5": "top: 25%; right: 8px; rotate(3deg); anim-peek",
+    "slot-6": "top: 48%; right: 12px; rotate(-7deg); anim-bob",
+    "slot-7": "top: 84%; right: 14px; rotate(9deg); anim-hop"
+  },
+  "default_zero_copyright_svgs": [
+    "default-stickers/sticker-star.svg",
+    "default-stickers/sticker-clover.svg",
+    "default-stickers/sticker-spark.svg"
+  ],
+  "backgrounds_placeholder": [
+    "bg-clouds.jpg",
+    "bg-sky.jpg",
+    "bg-stars.jpg"
+  ],
+  "chapter_rotations_placeholder": {
+    "block_01": {
+      "slot-1": "sticker-set-a-01.png",
+      "slot-2": "sticker-set-a-02.png",
+      "slot-3": "sticker-set-a-03.png",
+      "slot-4": "sticker-set-a-04.png",
+      "slot-5": "sticker-set-a-05.png",
+      "slot-6": "sticker-set-a-06.png",
+      "slot-7": "sticker-set-a-07.png"
+    },
+    "block_02": {
+      "slot-1": "sticker-set-b-01.png",
+      "slot-2": "sticker-set-b-02.png",
+      "slot-3": "sticker-set-b-03.png",
+      "slot-4": "sticker-set-b-04.png",
+      "slot-5": "sticker-set-b-05.png",
+      "slot-6": "sticker-set-b-06.png",
+      "slot-7": "sticker-set-b-07.png"
+    }
+  }
+}
